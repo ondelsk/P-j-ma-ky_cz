@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4f46e5">
+<title>Přijímačky v kapse – CERMAT 9. třída (Těžké úlohy)</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#172033;background:#f4f6fb;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer}
+header{position:sticky;top:0;z-index:5;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid #e5e7eb}
+.nav{max-width:1100px;margin:auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:850;font-size:18px;color:#242b48}.brand small{display:block;font-size:11px;color:#68738b;font-weight:600}
+.nav-actions{display:flex;gap:8px;flex-wrap:wrap}.wrap{max-width:1100px;margin:0 auto;padding:24px 18px}
+.card{background:white;border:1px solid #e2e7f0;border-radius:18px;padding:20px;box-shadow:0 3px 12px #17203308}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:linear-gradient(120deg,#eef2ff,#fff 70%);border-color:#dbe3ff}
+h1{font-size:clamp(22px,4vw,30px);margin:7px 0}h2{font-size:19px;margin:0 0 12px}h3{margin:0 0 8px}
+p{line-height:1.55}.muted{color:#64708a}.small{font-size:13px}.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:11px;font-weight:800;color:#5966c7}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stat{font-size:30px;font-weight:850;margin:5px 0}.btn{border:0;border-radius:11px;padding:10px 14px;font-weight:750;font-size:13px;background:#eef0f6;color:#29324a}
+.btn:hover{filter:brightness(.97)}.primary{background:#4f46e5;color:white}.dark{background:#202944;color:white}.green{background:#dcfce7;color:#166534}.blue{background:#e0eaff;color:#2446a0}.red{background:#ffe4e6;color:#9f1239}.outline{background:white;border:1px solid #dce1eb}
+.btn:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.between{justify-content:space-between}
+.topic-list{display:grid;gap:8px}.topic{width:100%;display:flex;justify-content:space-between;gap:10px;text-align:left;border:1px solid #e3e7ef;background:#fff;border-radius:12px;padding:12px}
+.topic:hover{border-color:#818cf8;background:#fafaff}.bar{height:8px;border-radius:20px;background:#edf0f6;overflow:hidden}.bar span{display:block;height:100%;background:#6366f1}
+.badge{display:inline-block;background:#eef2ff;color:#4338ca;border-radius:30px;padding:5px 9px;font-size:11px;font-weight:800}
+.question{max-width:780px;margin:0 auto}.question-text{font-size:18px;font-weight:700;line-height:1.6;margin:20px 0}
+.answers{display:grid;gap:9px}.answer{border:1px solid #dce2ed;background:#fff;border-radius:12px;text-align:left;padding:13px;font-weight:600}.answer.selected{border:2px solid #4f46e5;background:#eef2ff}
+.feedback{border-radius:12px;padding:14px;margin-top:14px;line-height:1.55}.good{background:#ecfdf5;border:1px solid #a7f3d0}.bad{background:#fff1f2;border:1px solid #fecdd3}
+input,select{border:1px solid #cfd6e3;border-radius:10px;padding:10px;background:white;max-width:100%}.answer-input{width:100%}
+footer{text-align:center;color:#8790a3;padding:25px;font-size:12px}
+.modal{position:fixed;inset:0;background:#11182788;z-index:10;display:none;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.modal-box{background:white;border-radius:18px;padding:22px;width:min(540px,100%);max-height:85vh;overflow:auto}
+.notice{padding:12px;border-radius:12px;background:#fffbeb;color:#854d0e;font-size:12px;line-height:1.5}
+.svg-box svg{max-width:100%;height:auto;display:block;margin:10px auto;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;padding:8px}.progress{font-variant-numeric:tabular-nums}
+@media(max-width:720px){.grid,.grid.two{grid-template-columns:1fr}.wrap{padding:16px 12px}.card{padding:16px}.nav{padding:10px 12px}.nav-actions{width:100%}.nav-actions .btn{flex:1}.hero .row{width:100%}.hero .btn{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+ <div class="brand">🎓 Přijímačky v kapse<small>CERMAT • 9. třída • zbývá <span id="countdown">—</span> dní</small></div>
+ <div class="nav-actions">
+  <span class="btn" style="cursor:default">🔥 Série: <b id="streak">0</b> dní</span>
+  <button class="btn outline" onclick="openGenerator()">＋ Nové úlohy</button>
+  <button class="btn outline" onclick="openArchive()">Archiv</button>
+  <button class="btn outline" onclick="openSettings()">Nastavení</button>
+ </div>
+</div></header>
+<main id="app" class="wrap"></main>
+<footer>Výuková pomůcka pro náročné procvičování. Nejde o oficiální test CERMAT.</footer>
+
+<div class="modal" id="modal"><div class="modal-box">
+ <div class="row between"><h2 id="modal-title">Nastavení</h2><button class="btn" onclick="closeModal()">✕</button></div>
+ <div id="modal-body"></div>
+</div></div>
+
+<script>
+"use strict";
+const KEY="prijimacky_v_kapse_v3_hard";
+const TOPICS={
+  math:["Rovnice a zlomky","Procenta a slovní úlohy","Úhly a obrazce"],
+  czech:["Pravopis","Skladba","Tvarosloví","Tvoření slov","Porozumění textu"]
+};
+
+// Náročné úlohy na úrovni přijímacích zkoušek CERMAT (9. třída) – nově vytvořené cvičné úlohy
+const BASE=[
+{id:"hm1b",subject:"math",topic:"Rovnice a zlomky",type:"open",
+prompt:"Vyřešte rovnici v oboru reálných čísel: (3x − 1) / 4 − (x + 2) / 6 = (5x − 1) / 12 + 1/3. Zadejte hodnotu x jako celé číslo.",
+answer:"5",explain:"Společný jmenovatel je 12. Vynásobíme rovnici 12: 3(3x − 1) − 2(x + 2) = (5x − 1) + 4 → 9x − 3 − 2x − 4 = 5x + 3 → 7x − 7 = 5x + 3 → 2x = 10 → x = 5."},
+{id:"hm2",subject:"math",topic:"Procenta a slovní úlohy",type:"open",
+prompt:"Původní cena notebooku byla zvýšena o 25 % a poté snížena o 20 % z nové ceny. Nakonec byl obchodníkem poskytnut ještě slevový kupón ve výši 10 % z této další ceny. Výsledná prodejní cena je 16 200 Kč. Jaká byla původní cena notebooku v Kč? (Zadejte jen číslo.)",
+answer:"18000",explain:"Označme původní cenu p. Po zdražení o 25 % je cena 1,25p. Po zlevnění o 20 % je cena 1,25p × 0,8 = 1,00p. Po slevě 10 % je cena 1,00p × 0,9 = 0,9p. Platí 0,9p = 16 200 → p = 16 200 / 0,9 = 18 000 Kč."},
+{id:"hm3",subject:"math",topic:"Úhly a obrazce",type:"choice",
+svg:`<svg viewBox="0 0 380 175"><line x1="25" y1="42" x2="355" y2="42" stroke="#0f172a" stroke-width="2.5"/><text x="342" y="35" font-size="13" font-weight="700" fill="#0f172a">p</text><line x1="25" y1="132" x2="355" y2="132" stroke="#0f172a" stroke-width="2.5"/><text x="342" y="125" font-size="13" font-weight="700" fill="#0f172a">q</text><line x1="65" y1="152" x2="215" y2="20" stroke="#2563eb" stroke-width="2.2"/><line x1="265" y1="152" x2="175" y2="20" stroke="#2563eb" stroke-width="2.2"/><text x="148" y="124" font-size="13" font-weight="700" fill="#1e40af">58°</text><text x="215" y="124" font-size="13" font-weight="700" fill="#1e40af">47°</text><text x="278" y="62" font-size="13" font-weight="700" fill="#dc2626">δ = ?</text></svg>`,
+prompt:"Přímky p a q jsou rovnoběžné. V trojúhelníku ležícím mezi nimi jsou vnitřní úhly při základně na přímce q rovny 58° a 47°. Jaká je velikost úhlu δ u přímky p?",
+options:["A) 75°","B) 105°","C) 113°","D) 122°"],answer:"B",
+explain:"Součet vnitřních úhlů trojúhelníku je 180°, třetí úhel má tedy 180° − 58° − 47° = 75°. Úhel δ je s tímto úhlem souhlasný (nebo je součtem dvou vnitřních úhlů: 58° + 47° = 105°). Správná odpověď je B) 105°."},
+{id:"hm4",subject:"math",topic:"Úhly a obrazce",type:"open",
+svg:`<svg viewBox="0 0 380 175"><polygon points="60,135 300,135 245,45 105,45" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2"/><text x="170" y="36" font-size="13" font-weight="700" fill="#0f172a">c = 10 cm</text><text x="165" y="154" font-size="13" font-weight="700" fill="#0f172a">a = 18 cm</text><line x1="105" y1="45" x2="105" y2="135" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 3"/><text x="110" y="95" font-size="12" font-weight="700" fill="#dc2626">v = 8 cm</text></svg>`,
+prompt:"Lichoběžník má základny a = 18 cm a c = 10 cm a výšku v = 8 cm. Jaký je obsah tohoto lichoběžníku v cm²? (Zadejte jen číslo.)",
+answer:"112",explain:"Obsah lichoběžníku vypočítáme podle vzorce S = ((a + c) · v) / 2 = ((18 + 10) · 8) / 2 = (28 · 8) / 2 = 112 cm²."},
+{id:"hm5",subject:"math",topic:"Procenta a slovní úlohy",type:"open",
+prompt:"V nádrži je 360 litrů vody. První den se odčerpala 1/4 celkového objemu, druhý den 20 % ze zbytku a třetí den 3/8 z toho, co zůstalo po druhém dni. Kolik litrů vody zůstalo v nádrži na konci třetího dne? (Zadejte jen číslo.)",
+answer:"135",explain:"Po 1. dni zbývá 360 × (3/4) = 270 l. Po 2. dni (snížení o 20 %) zbývá 270 × 0,8 = 216 l. Po 3. dni (odčerpání 3/8) zbývá 216 × (5/8) = 135 l."},
+{id:"hm6",subject:"math",topic:"Rovnice a zlomky",type:"choice",
+prompt:"V pokladně je celkem 44 mincí v hodnotách 10 Kč a 20 Kč. Celková hodnota všech mincí je 680 Kč. Kolik je v pokladně dvacetikorun?",
+options:["A) 18","B) 20","C) 22","D) 24"],answer:"D",
+explain:"Nechť x je počet dvacetikorun; pak desetikorun je (44 − x). Platí rovnice: 20x + 10(44 − x) = 680 → 20x + 440 − 10x = 680 → 10x = 240 → x = 24. Správná odpověď je D."},
+{id:"hm7",subject:"math",topic:"Úhly a obrazce",type:"open",
+svg:`<svg viewBox="0 0 380 175"><polygon points="65,135 285,135 175,32" fill="#f0fdf4" stroke="#15803d" stroke-width="2.2"/><line x1="285" y1="135" x2="345" y2="135" stroke="#15803d" stroke-width="2" stroke-dasharray="4 3"/><text x="52" y="153" font-size="13" font-weight="700" fill="#0f172a">A</text><text x="275" y="153" font-size="13" font-weight="700" fill="#0f172a">B</text><text x="295" y="126" font-size="13" font-weight="700" fill="#dc2626">128°</text><text x="165" y="22" font-size="13" font-weight="700" fill="#0f172a">C</text></svg>`,
+prompt:"V rovnoramenném trojúhelníku ABC se základnou AB má vnější úhel při vrcholu B velikost 128°. Vypočítejte velikost vnitřního úhlu γ při vrcholu C ve stupních. (Zadejte jen číslo.)",
+answer:"76",explain:"Vnitřní úhel β při vrcholu B je vedlejší k vnějšímu úhlu 128°, takže β = 180° − 128° = 52°. Protože jde o rovnoramenný trojúhelník se základnou AB, je i vnitřní úhel α = 52°. Třetí úhel γ = 180° − 52° − 52° = 76°."},
+{id:"hm8b",subject:"math",topic:"Rovnice a zlomky",type:"open",
+prompt:"Součet dvou čísel je 96. Větší číslo je o 16 větší než trojnásobek menšího čísla. Určete větší z těchto dvou čísel. (Zadejte jen číslo.)",
+answer:"76",explain:"Menší číslo označme x, větší číslo je 3x + 16. Jejich součet je x + 3x + 16 = 96 → 4x = 80 → x = 20. Větší číslo je 3 · 20 + 16 = 76."},
+{id:"hm9",subject:"math",topic:"Procenta a slovní úlohy",type:"choice",
+prompt:"Směs obsahuje 30 % ovocné šťávy a zbytek tvoří voda. Kolik litrů čisté vody je třeba přilít ke 4 litrům této směsi, aby výsledná směs obsahovala už jen 20 % ovocné šťávy?",
+options:["A) 1,5 litru","B) 2 litry","C) 2,5 litru","D) 3 litry"],answer:"B",
+explain:"Ve 4 litrech směsi je 30 % šťávy, což je 4 × 0,30 = 1,2 litru čisté šťávy. Toto množství šťávy se nemění. Má-li tvořit 20 % nové směsi, musí mít nová směs celkem 1,2 / 0,20 = 6 litrů. Přilije se tedy 6 − 4 = 2 litry vody. Správná možnost je B."},
+{id:"hm10",subject:"math",topic:"Úhly a obrazce",type:"choice",
+prompt:"Čtverec a obdélník mají stejný obsah. Strana čtverce měří 12 cm. Obdélník má jednu stranu dlouhou 16 cm. Jaký je obvod tohoto obdélníku?",
+options:["A) 40 cm","B) 44 cm","C) 48 cm","D) 50 cm"],answer:"D",
+explain:"Obsah čtverce je 12 × 12 = 144 cm². Stejný obsah má obdélník se stranou 16 cm, druhá strana tedy měří 144 / 16 = 9 cm. Obvod obdélníku je 2 × (16 + 9) = 50 cm. Správná možnost je D."},
+{id:"hc1b",subject:"czech",topic:"Pravopis",type:"choice",
+prompt:"Ve které z následujících vět je pravopisná chyba ve shodě přísudku s podmětem?",
+options:[
+  "A) Dva mohutné duby a jedna stará lípa stáli uprostřed návsi.",
+  "B) Malí chlapci i jejich mladší sestry se radovali z prvního sněhu.",
+  "C) Všechny nové učebnice ležely úhledně srovnané na polici.",
+  "D) Na hřišti trénovali dorostenci i starší žáci."
+],answer:"A",
+explain:"Podmět „dva duby a jedna lípa“ kombinuje mužský neživotný a ženský rod; u této kombinace se v příčestí minulém píše tvrdé -y („stály“). Tvar „stáli“ v možnosti A je tedy chybný."},
+{id:"hc2",subject:"czech",topic:"Skladba",type:"choice",
+prompt:"Určete přesný druh vedlejší věty v souvětí: „Kdybychom byli vyrazili o čtvrt hodiny dříve, stihli bychom vlak bez spěchu.“",
+options:["A) příslovečná časová","B) příslovečná příčinná","C) příslovečná podmínková","D) příslovečná přípustková"],answer:"C",
+explain:"Vedlejší věta uvozená spojkou „kdyby“ vyjadřuje podmínku, za níž by nastal děj věty hlavní („stihli bychom vlak“). Jde o vedlejší větu příslovečnou podmínkovou (možnost C)."},
+{id:"hc3",subject:"czech",topic:"Tvarosloví",type:"choice",
+prompt:"Ve které větě je správně vytvarován tvar zájmena či číslovky?",
+options:[
+  "A) Šli jsme tam se dvěma kamarády.",
+  "B) Seděli jsme u dvou stolů.",
+  "C) Pomohli jsme oběma dívkám.",
+  "D) Všechny tři možnosti A–C jsou spisovné."
+],answer:"D",
+explain:"Všechny uvedené tvary (se dvěma kamarády – 7. pád, u dvou stolů – 2. pád, oběma dívkám – 3. pád) jsou spisovné a tvarově správné. Správná volba je D."},
+{id:"hc4",subject:"czech",topic:"Tvoření slov",type:"choice",
+prompt:"Která dvojice slov ukazuje na odlišný způsob tvoření slov (jedno slovo je odvozené předponou, druhé příponou od téhož slovního základu)?",
+options:[
+  "A) lesní – zalesnit",
+  "B) učitel – učitelka",
+  "C) domovní – domácký",
+  "D) psaní – čtení"
+],answer:"A",
+explain:"Slovo „lesní“ je utvořeno příponou -ní ze základu les-, zatímco „zalesnit“ vzniklo předponou za- (a příponou -it). Jde o typickou úlohu na rozlišení slovotvorných postupů (možnost A)."},
+{id:"hc5",subject:"czech",topic:"Porozumění textu",type:"choice",
+prompt:"Přečtěte si text: „Přestože nová městská linka zkrátila cestu na nádraží o deset minut, většina obyvatel okrajové čtvrti dál využívá přímé autobusy, protože na přestupní zastávce chybí přístřešek a jízdní řády jsou umístěny pouze v digitální podobě.“ Které tvrzení z textu NUTNĚ vyplývá?",
+options:[
+  "A) Nová linka jezdí pomaleji než přímé autobusy.",
+  "B) Cesta na nádraží novou linkou vyžaduje přestup.",
+  "C) Na přestupní zastávce není žádný jízdní řád.",
+  "D) Většina obyvatel čtvrti už novou linku nikdy nevyzkouší."
+],answer:"B",
+explain:"Text zmiňuje „přestupní zastávku“, z čehož plyne, že trasa nové linky zahrnuje přestup. Tvrzení A odporuje textu (cesta se zkrátila), C odporuje textu (jízdní řády jsou v digitální podobě) a D je příliš silné zobecnění."},
+{id:"hc6",subject:"czech",topic:"Pravopis",type:"yesno",
+prompt:"Posuďte pravopisnou správnost tvaru ve větě: „Na střeše staré stodoly se usadily divoké holubice.“ Je tvar „usadily“ napsán správně?",answer:"ANO",
+explain:"Podstatné jméno „holubice“ je ženského rodu v množném čísle, v příčestí minulém se proto píše měkké -i: „usadily“. Tvrzení je ANO."},
+{id:"hc7",subject:"czech",topic:"Skladba",type:"choice",
+prompt:"Kolik vedlejších vět obsahuje souvětí: „Když jsme dorazili na chatu, zjistili jsme, že někdo zapomněl zavřít okno, kudy dovnitř nafoukalo listí.“?",
+options:["A) jednu vedlejší větu","B) dvě vedlejší věty","C) tři vedlejší věty","D) čtyři vedlejší věty"],answer:"C",
+explain:"V souvětí jsou tři vedlejší věty: 1. „Když jsme dorazili na chatu“ (časová), 2. „že někdo zapomněl zavřít okno“ (obsahová/předmětná), 3. „kudy dovnitř nafoukalo listí“ (místní). Správná odpověď je C."},
+{id:"hc8",subject:"czech",topic:"Tvarosloví",type:"choice",
+prompt:"Ve kterém pádě a čísle stojí zvýrazněné slovo ve větě: „Kvůli silným mrazům prasklo několik vodovodních potrubí.“?",
+options:[
+  "A) 3. pád, množné číslo",
+  "B) 6. pád, množné číslo",
+  "C) 2. pád, jednotné číslo",
+  "D) 4. pád, množné číslo"
+],answer:"A",
+explain:"Předložka „kvůli“ se v češtině pojí s 3. pádem („komu, čemu? mrazům“). Slovo „mrazům“ je v množném čísle, 3. pádě (možnost A)."},
+{id:"hc9",subject:"czech",topic:"Porozumění textu",type:"yesno",
+prompt:"Přečtěte si text: „Výstava fotografií ze staré Prahy potrvá do konce listopadu. Vstupenky zakoupené v předprodeji platí po celou dobu trvání výstavy, nelze je však vyměnit za peníze.“ Vyplývá z textu, že návštěvník může vstupenku z předprodeje použít i v polovině listopadu?",answer:"ANO",
+explain:"Výstava trvá do konce listopadu a vstupenky z předprodeje platí po celou dobu jejího trvání, tedy i v polovině listopadu. Odpověď je ANO."},
+{id:"hc10",subject:"czech",topic:"Tvoření slov",type:"choice",
+prompt:"Které ze slov je složeninou utvořenou spojením dvou slovních základů?",
+options:["A) zeměpis","B) školník","C) rozhledna","D) přeběhnout"],answer:"A",
+explain:"„Zeměpis“ je složenina (země + psát/pis), zatímco „školník“ a „rozhledna“ jsou odvozeniny a „přeběhnout“ je sloveso s předponou pře-. Správná odpověď je A) zeměpis."}
+];
+
+const fresh=()=>({
+  stats:{answered:0,correct:0,topics:{},subjects:{math:{answered:0,correct:0},czech:{answered:0,correct:0}}},
+  mistakes:[],
+  streak:{count:0,last:null},
+  daily:{},
+  custom:[],
+  history:[]
+});
+
+let state=load(), quiz=null, clock=null;
+
+function load(){
+  try{
+    const x=JSON.parse(localStorage.getItem(KEY));
+    if(!x) return fresh();
+    return {
+      ...fresh(),
+      ...x,
+      stats:{
+        ...fresh().stats,
+        ...(x.stats||{}),
+        topics:x.stats?.topics||{},
+        subjects:{...fresh().stats.subjects,...(x.stats?.subjects||{})}
+      }
+    };
+  }catch{
+    return fresh();
+  }
+}
+
+function save(){
+  try{
+    localStorage.setItem(KEY,JSON.stringify(state));
+  }catch{
+    alert("Prohlížeč nemůže uložit data. Zkontroluj volné místo nebo nastavení úložiště.");
+  }
+  header();
+}
+
+function today(){
+  const d=new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
+
+function header(){
+  const n=new Date();
+  let exam=new Date(n.getFullYear(),3,12);
+  if(exam<n) exam.setFullYear(n.getFullYear()+1);
+  document.getElementById("countdown").textContent=Math.max(0,Math.ceil((exam-n)/86400000));
+  document.getElementById("streak").textContent=state.streak.count||0;
+}
+
+function esc(s){
+  return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function allQuestions(){
+  return [...BASE,...state.custom,...Object.values(state.daily).flatMap(p=>[...(p.math||[]),...(p.czech||[])])];
+}
+
+function pick(a){
+  return a[Math.floor(Math.random()*a.length)];
+}
+
+function makeHardFallback(subject,count,topic){
+  const out=[];
+  for(let i=0;i<count;i++){
+    if(subject==="math"){
+      const kind=topic||pick(TOPICS.math);
+      if(kind===TOPICS.math[0]){
+        const x=pick([4,6,8,10,12]);
+        const a=pick([2,4,6]);
+        const b=pick([1,3,5]);
+        const rhsNum=2*(2*x+a)-(x-b);
+        const rhsLabel=rhsNum%6===0?String(rhsNum/6):`${rhsNum}/6`; out.push({ id:`hgen-m-eq-${Date.now()}-${i}-${Math.random().toString(36).slice(2,6)}`,
+          subject,topic:kind,type:"open",
+          prompt:`Vyřešte rovnici pro x: (2x + ${a}) / 3 − (x − ${b}) / 6 =${rhsLabel}. Zadejte x jako celé číslo.`,
+          answer:String(x),
+          explain:`Vynásobíme rovnici 6: 2(2x + ${a}) − (x − ${b}) =${rhsNum} → 4x + ${2*a} − x +${
